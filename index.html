@@ -9,7 +9,7 @@
     :root {
       --primary: #0f294a;
       --primary-light: #1a4378;
-      --accent: #06c755; /* LINE 官方綠 */
+      --accent: #06c755;
       --accent-hover: #05b34c;
       --secondary: #2563eb;
       --bg-light: #f8fafc;
@@ -78,6 +78,7 @@
       border-radius: 8px;
       font-weight: 700 !important;
       transition: 0.2s;
+      cursor: pointer;
     }
     .btn-line-sm:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
@@ -226,7 +227,7 @@
     }
     .chat-area {
       padding: 24px;
-      background: #8cabd9; /* 仿 LINE 群組背景色 */
+      background: #8cabd9;
       min-height: 290px;
       display: flex;
       flex-direction: column;
@@ -385,6 +386,7 @@
       display: flex;
       align-items: center;
       gap: 8px;
+      cursor: pointer;
     }
     @media (max-width: 640px) {
       .hero h1 { font-size: 1.85rem; }
@@ -405,7 +407,7 @@
         <a href="#features">核心優勢</a>
         <a href="#demo">互動翻譯體驗</a>
         <a href="#pricing">服務方案</a>
-        <a href="#trial" class="btn-line-sm" onclick="openLineTrial('您好，我想了解智橋數位 AI 雙語翻譯系統與免費試用！')">一鍵加 LINE 試用</a>
+        <a href="javascript:void(0)" class="btn-line-sm" onclick="openLineTrial('您好，我想了解智橋數位 AI 雙語翻譯系統與免費試用！')">一鍵加 LINE 試用</a>
       </nav>
     </div>
   </header>
@@ -469,9 +471,7 @@
           <button class="tab-btn" onclick="loadScenario(1, this)">情境二：加班與薪資確認</button>
           <button class="tab-btn" onclick="loadScenario(2, this)">情境三：印尼文雙向回覆</button>
         </div>
-        <div class="chat-area" id="chatArea">
-          <!-- 由 JavaScript 動態渲染對話氣泡 -->
-        </div>
+        <div class="chat-area" id="chatArea"></div>
         <div class="demo-input-bar">
           <input type="text" id="customInput" placeholder="想看真實系統翻譯您的句子？輸入後按傳送加 LINE 實測..." />
           <button onclick="sendCustomToLine()">傳送到 LINE 實測</button>
@@ -491,7 +491,7 @@
         <div class="pricing-card">
           <div>
             <h3>單一群組標準版</h3>
-            <div class="price">NT$ 1,200 <span>/ 月（年繳優惠）</span></div>
+            <div class="price">NT\$ 1,200 <span>/ 月（年繳優惠）</span></div>
             <ul class="feature-list">
               <li>✔ 授權 1 組 LINE 工作群組使用</li>
               <li>✔ 支援繁中 ⇄ 越南文／印尼文自動互譯</li>
@@ -506,7 +506,7 @@
           <div class="popular-tag">最多製造業選用</div>
           <div>
             <h3>多產線企業旗艦版</h3>
-            <div class="price">NT$ 3,200 <span>/ 月（3 組群組）</span></div>
+            <div class="price">NT\$ 3,200 <span>/ 月（3 組群組）</span></div>
             <ul class="feature-list">
               <li>✔ 同時授權 3 組 LINE 群組（含一對一私訊）</li>
               <li>✔ 中／越／印／泰／英 多語系全開</li>
@@ -539,7 +539,7 @@
     <div class="container">
       <div class="sec-title">
         <h2>一分鐘線上預約 7 天免費試用</h2>
-        <p>填寫基本資訊後點擊送出，系統將自動為您開啟 LINE 對話框並帶入開通申請單</p>
+        <p>填寫基本資訊後點擊送出，系統將自動為您開啟 LINE 專屬 QR Code 與預約開通單</p>
       </div>
       <div class="form-wrap">
         <div class="form-group">
@@ -563,131 +563,5 @@
           <select id="groupCount">
             <option value="1 組群組（先試用評估）">1 組群組（先試用評估）</option>
             <option value="2～3 組群組">2～3 組群組</option>
-            <option value="5 組以上（企業／仲介專案）">5 組以上（企業／仲介專案）</option>
-          </select>
-        </div>
-        <button class="btn-submit" onclick="submitTrialForm()">💬 送出申請並開啟 LINE 領取試用開通碼</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- 頁尾與公司登記資訊（LINE 藍盾認證核對用） -->
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-company">
-          <h4>智橋數位 SmartBridge</h4>
-          <p>企業級 AI 雙語即時翻譯雲端服務解決方案</p>
-          <p style="margin-top:10px; font-size:0.88rem; color:#94a3b8;">服務時間：週一至週五 09:00 - 18:00</p>
-        </div>
-        <div>
-          <p><strong>營運公司：</strong>矩光有限公司</p>
-          <p><strong>統一編號：</strong>90407233</p>
-          <p><strong>登記地址：</strong>臺中市西區民龍里日盛街22號2樓</p>
-          <p><strong>官方 LINE ID：</strong>@479danrv</p>
-        </div>
-      </div>
-      <div class="copy">
-        © 2026 智橋數位 SmartBridge｜矩光有限公司（統一編號：90407233）版權所有
-      </div>
-    </div>
-  </footer>
-
-  <!-- 右下角懸浮按鈕 -->
-  <a href="javascript:void(0)" class="floating-line" onclick="openLineTrial('您好，我想諮詢智橋數位 AI 翻譯系統試用！')">
-    💬 加 LINE 免費試用
-  </a>
-
-  <script>
-    // ★ 未來購買專屬 ID（例如 @smartbridge）後，只需修改下方這一行即可全域更新連結！
-    const LINE_ID = "@479danrv";
-
-    function openLineTrial(messageText) {
-      const encodedMsg = encodeURIComponent(messageText);
-      const lineUrl = `https://line.me/R/oaMessage/${encodeURIComponent(LINE_ID)}/?${encodedMsg}`;
-      window.open(lineUrl, "_blank");
-    }
-
-    // 互動模擬器情境資料
-    const scenarios = [
-      {
-        sender: "王廠長（台灣主管）",
-        side: "right",
-        original: "各位同仁注意，下午兩點全體到一樓倉庫集合進行消防演練，請務必配戴安全帽。",
-        translations: [
-          { lang: "🇻🇳 越南文", text: "Toàn thể nhân viên chú ý, 2 giờ chiều nay mọi người tập trung tại kho tầng 1 để diễn tập phòng cháy chữa cháy, vui lòng đội mũ bảo hộ đầy đủ." },
-          { lang: "🇮🇩 印尼文", text: "Perhatian untuk seluruh karyawan, pukul 2 siang ini harap berkumpul di gudang lantai 1 untuk latihan pemadam kebakaran, wajib memakai helm keselamatan." }
-        ]
-      },
-      {
-        sender: "林小姐（人資管理部）",
-        side: "right",
-        original: "本週六配合出貨需要加班 4 小時，有意願參加的人請在今天下午五點前回覆 +1。",
-        translations: [
-          { lang: "🇻🇳 越南文", text: "Thứ Bảy tuần này phối hợp xuất hàng cần tăng ca 4 tiếng, ai có nguyện vọng tham gia vui lòng phản hồi +1 trước 5 giờ chiều nay." },
-          { lang: "🇮🇩 印尼文", text: "Sabtu minggu ini untuk pengiriman barang diperlukan lembur 4 jam, bagi yang bersedia ikut silakan balas +1 sebelum jam 5 sore ini." }
-        ]
-      },
-      {
-        sender: "Siti（印尼籍產線組員）",
-        side: "left",
-        original: "Pak, mesin nomor 3 suhunya terlalu tinggi, saya sudah matikan sementara untuk dicek.",
-        translations: [
-          { lang: "🇹🇼 繁體中文", text: "組長，3 號機台的溫度過高，我已經先暫時關機等待檢查。" },
-          { lang: "🇻🇳 越南文", text: "Tổ trưởng ơi, máy số 3 nhiệt độ quá cao, tôi đã tạm tắt máy để chờ kiểm tra rồi ạ." }
-        ]
-      }
-    ];
-
-    function loadScenario(index, btnElement) {
-      if (btnElement) {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btnElement.classList.add("active");
-      }
-      const item = scenarios[index];
-      const chatArea = document.getElementById("chatArea");
-      let transHtml = item.translations.map(t =>
-        `<div style="margin-bottom:8px;"><span class="lang-tag">${t.lang}</span>${t.text}</div>`
-      ).join("");
-
-      chatArea.innerHTML = `
-        <div class="msg-row ${item.side}">
-          <div class="msg-sender">${item.sender}</div>
-          <div class="bubble-user">${item.original}</div>
-        </div>
-        <div class="msg-row left">
-          <div class="msg-sender">🤖 智橋數位 AI 翻譯助手（0.8 秒自動轉譯）</div>
-          <div class="bubble-bot">${transHtml}</div>
-        </div>
-      `;
-    }
-
-    function sendCustomToLine() {
-      const val = document.getElementById("customInput").value.trim();
-      if (!val) {
-        openLineTrial("您好，我想在 LINE 上實際測試智橋數位 AI 雙語翻譯功能！");
-        return;
-      }
-      openLineTrial(`您好，我想用智橋數位 AI 系統測試翻譯這句話：「${val}」`);
-    }
-
-    function submitTrialForm() {
-      const company = document.getElementById("companyName").value.trim();
-      const person = document.getElementById("contactPerson").value.trim();
-      const lang = document.getElementById("langNeed").value;
-      const groups = document.getElementById("groupCount").value;
-
-      if (!company || !person) {
-        alert("請先填寫「公司／機構名稱」與「聯絡人姓名」，方便為您保留試用名額！");
-        return;
-      }
-
-      const msg = `【智橋數位 7 天免費試用申請】\n公司名稱：${company}\n聯絡窗口：${person}\n語言需求：${lang}\n預計群組：${groups}\n請協助提供試用開通碼，謝謝！`;
-      openLineTrial(msg);
-    }
-
-    // 預設載入第一個情境
-    loadScenario(0);
-  </script>
-</body>
-</html>
+            <option value="5 組以上（企業／仲介專案）">5 組以上
+              
