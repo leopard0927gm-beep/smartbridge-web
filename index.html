@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智橋數位 SmartBridge｜企業級 AI 雙語即時翻譯系統</title>
+  <style>
+    :root {
+      --navy: #0f172a;
+      --blue: #1e40af;
+      --accent: #0ea5e9;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "PingFang TC", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+    /* Header */
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 68px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--navy);
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, var(--blue), var(--accent));
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+    }
+    .nav-cta {
+      background: #06c755;
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.9; }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 72px 0 64px;
+      text-align: center;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: rgba(14, 165, 233, 0.2);
+      border: 1px solid rgba(14, 165, 233, 0.5);
+      color: #7dd3fc;
+      padding: 4px 14px;
+      border-radius: 99px;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      font-size: 2.3rem;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      max-width: 660px;
+      margin: 0 auto 30px;
+      color: #cbd5e1;
+      font-size: 1.08rem;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn-primary {
+      background: #06c755;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .btn-outline {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.3);
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* Section */
+    section { padding: 64px 0; }
+    .sec-title {
+      text-align: center;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .sec-sub {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 42px;
+    }
+
+    /* Features Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card-icon {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--navy);
+    }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Chat Demo Box */
+    .demo-wrap {
+      max-width: 560px;
+      margin: 0 auto;
+      background: #8cabd9;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
+    }
+    .msg-user {
+      background: #8de055;
+      color: #0f172a;
+      padding: 10px 14px;
+      border-radius: 14px;
+      max-width: 80%;
+      margin-left: auto;
+      margin-bottom: 14px;
+      font-size: 0.95rem;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+    .msg-bot {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 14px;
+      border-radius: 14px;
+      max-width: 90%;
+      font-size: 0.92rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+    }
+    .bot-header {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--blue);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    /* Pricing */
+    .price-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 32px 26px;
+      text-align: center;
+      position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--blue);
+      box-shadow: 0 10px 30px rgba(30, 64, 175, 0.1);
+    }
+    .badge-pop {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 14px;
+      border-radius: 99px;
+    }
+    .price-num {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 14px 0 4px;
+    }
+    .price-tax {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .price-list {
+      list-style: none;
+      text-align: left;
+      margin-bottom: 24px;
+      font-size: 0.94rem;
+    }
+    .price-list li {
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: #94a3b8;
+      padding: 44px 0 36px;
+      font-size: 0.9rem;
+    }
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .footer-company h4 {
+      color: #fff;
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+    .copy {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 0.82rem;
+    }
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列 -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <span class="brand-badge">SB</span>
+        <span>智橋數位 SmartBridge</span>
+      </div>
+      <a href="#pricing" class="nav-cta">了解企業方案</a>
+    </div>
+  </header>
+
+  <!-- 主視覺區 -->
+  <div class="hero">
+    <div class="container">
+      <div class="hero-tag">免下載 App・直接整合企業 LINE 工作群組</div>
+      <h1>打破工廠與照護現場的語言隔閡<br />中／越／印 AI 雙語即時翻譯系統</h1>
+      <p>專為台灣製造業、人力仲介與家庭照護設計。把機器人拉進 LINE 群組，打中文秒翻越南文與印尼文，隨手拍廠區公告也能自動辨識翻譯。</p>
+      <div class="hero-btns">
+        <a href="#demo" class="btn-primary">查看群組實測效果</a>
+        <a href="#pricing" class="btn-outline">預約 7 天免費試用</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 核心功能 -->
+  <section>
+    <div class="container">
+      <h2 class="sec-title">為什麼台灣工廠與仲介都在用智橋數位？</h2>
+      <p class="sec-sub">零學習門檻，移工與現場幹部打開熟悉的 LINE 就能無障礙溝通</p>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-icon">⚡</div>
+          <h3>2 秒內三語雙向秒翻</h3>
+          <p>幹部打繁體中文，群組立即同步輸出自然道地的「越南文」與「印尼文」；移工回覆母語，系統自動翻回繁體中文。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">📸</div>
+          <h3>廠區公告拍照即翻譯</h3>
+          <p>遇到機台操作規範、安全須知或排班表，直接手機拍照上傳群組，AI 自動辨識圖片文字並翻成雙語公告。</p>
+        </div>
+        <div class="card">
+          <div class="card-icon">🏢</div>
+          <h3>企業專屬品牌識別卡片</h3>
+          <p>支援客製化企業 Logo 與公司名稱顯示，每一次群組翻譯回覆都展現專業企業形象，且採即時串流不留存機密對話。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 實測對話模擬 -->
+  <section id="demo" style="background: #eef2f6;">
+    <div class="container">
+      <h2 class="sec-title">LINE 群組真實翻譯畫面預覽</h2>
+      <p class="sec-sub">一句中文指令，同時讓越籍與印籍同仁精準看懂交辦事項</p>
+      <div class="demo-wrap">
+        <div class="msg-user">
+          明天早上八點半全體在 A 棟集合檢查安全帽，請準時到場。
+        </div>
+        <div class="msg-bot">
+          <div class="bot-header">🏢 智橋數位 SmartBridge｜AI 雙語助理</div>
+          <div>
+            🇻🇳 Ngày mai lúc 8:30 sáng, tất cả mọi người tập trung tại khu A để kiểm tra mũ bảo hộ, vui lòng có mặt đúng giờ.<br /><br />
+            🇮🇩 Besok pagi pukul 08.30, seluruh karyawan berkumpul di Gedung A untuk pemeriksaan helm keselamatan, harap hadir tepat waktu.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 企業訂閱方案 -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="sec-title">企業雲端訂閱方案（SaaS）</h2>
+      <p class="sec-sub">不限群組人數、不限翻譯則數，全方案皆開立三聯式統一發票</p>
+      <div class="grid-3">
+        <div class="price-card">
+          <h3>輕量起步版</h3>
+          <div class="price-num">NT$ 9,600 <span style="font-size:0.9rem;font-weight:400;">/ 年</span></div>
+          <div class="price-tax">（未稅，開立三聯式發票）</div>
+          <ul class="price-list">
+            <li>✅ 授權 LINE 群組上限：<strong>3 個群組</strong></li>
+            <li>✅ 中／越／印三語即時文字翻譯</li>
+            <li>✅ 廠區公告拍照自動辨識翻譯</li>
+            <li>✅ 7 天免費現場試用體驗</li>
+          </ul>
+        </div>
+
+        <div class="price-card featured">
+          <div class="badge-pop">最多工廠推薦</div>
+          <h3>標準工廠版</h3>
+          <div class="price-num">NT$ 18,000 <span style="font-size:0.9rem;font-weight:400;">/ 年</span></div>
+          <div class="price-tax">（未稅，平均單群組僅 $150/月）</div>
+          <ul class="price-list">
+            <li>✅ 授權 LINE 群組上限：<strong>10 個群組</strong></li>
+            <li>✅ <strong>免費贈送企業專屬 Logo 品牌卡片</strong></li>
+            <li>✅ 中／越／印三語文字＋圖片翻譯</li>
+            <li>✅ 專人協助開通與 7 天免費試用</li>
+          </ul>
+        </div>
+
+        <div class="price-card">
+          <h3>仲介／集團旗艦版</h3>
+          <div class="price-num">NT$ 36,000 <span style="font-size:0.9rem;font-weight:400;">/ 年</span></div>
+          <div class="price-tax">（未稅，適合多廠區與外勞仲介）</div>
+          <ul class="price-list">
+            <li>✅ 授權 LINE 群組上限：<strong>30 個群組</strong></li>
+            <li>✅ <strong>免費贈送企業專屬 Logo 品牌卡片</strong></li>
+            <li>✅ 優先技術支援與專屬客服窗口</li>
+            <li>✅ 支援多廠區獨立綁定管理</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 頁尾與公司登記資訊（LINE 藍盾認證核對用） -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-company">
+          <h4>智橋數位 SmartBridge</h4>
+          <p>企業級 AI 雙語即時翻譯雲端服務解決方案</p>
+        </div>
+        <div>
+          <p><strong>營運公司：</strong>【請填入您的公司全銜】</p>
+          <p><strong>統一編號：</strong>90407233</p>
+          <p><strong>服務地區：</strong>台中市及全台製造業、人力仲介服務</p>
+        </div>
+      </div>
+      <div class="copy">
+        © 2026 智橋數位 SmartBridge（統一編號：90407233）版權所有
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
