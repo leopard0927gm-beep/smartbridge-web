@@ -1,390 +1,572 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-TW">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>智橋數位 SmartBridge｜企業級 AI 雙語即時翻譯系統</title>
+  <meta name="description" content="智橋數位 SmartBridge 協助台灣製造業、工廠與人力仲介機構突破語言隔閡，支援 LINE 群組中／越／印三語 AI 即時雙向翻譯。營運公司：矩光有限公司（統編：90407233）。" />
   <style>
     :root {
-      --navy: #0f172a;
-      --blue: #1e40af;
-      --accent: #0ea5e9;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
+      --primary: #0f294a;
+      --primary-light: #1a4378;
+      --accent: #06c755; /* LINE 官方綠 */
+      --accent-hover: #05b34c;
+      --secondary: #2563eb;
+      --bg-light: #f8fafc;
+      --text-dark: #1e293b;
+      --text-muted: #64748b;
       --border: #e2e8f0;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", "PingFang TC", sans-serif;
-      color: var(--text);
-      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-dark);
       line-height: 1.6;
+      background-color: #ffffff;
+      scroll-behavior: smooth;
     }
-    a { text-decoration: none; color: inherit; }
-    .container { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 
-    /* Header */
+    /* 導覽列 */
     header {
-      background: var(--card);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 100;
     }
-    .nav {
+    .nav-wrap {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      height: 68px;
+      height: 70px;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
       font-weight: 800;
-      font-size: 1.2rem;
-      color: var(--navy);
+      font-size: 1.25rem;
     }
     .brand-badge {
-      background: linear-gradient(135deg, var(--blue), var(--accent));
+      background: var(--primary);
       color: #fff;
       padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--secondary); }
+    .btn-line-sm {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 8px 16px;
       border-radius: 8px;
-      font-size: 0.9rem;
+      font-weight: 700 !important;
+      transition: 0.2s;
     }
-    .nav-cta {
-      background: #06c755;
-      color: #fff;
-      padding: 8px 18px;
-      border-radius: 99px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      transition: opacity 0.2s;
-    }
-    .nav-cta:hover { opacity: 0.9; }
+    .btn-line-sm:hover { background: var(--accent-hover); transform: translateY(-1px); }
 
-    /* Hero */
+    /* 主視覺 Hero */
     .hero {
-      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      background: linear-gradient(135deg, #0b1f3a 0%, #163b6d 100%);
       color: #fff;
-      padding: 72px 0 64px;
+      padding: 80px 0 90px;
       text-align: center;
     }
     .hero-tag {
       display: inline-block;
-      background: rgba(14, 165, 233, 0.2);
-      border: 1px solid rgba(14, 165, 233, 0.5);
-      color: #7dd3fc;
-      padding: 4px 14px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 16px;
       border-radius: 99px;
-      font-size: 0.85rem;
-      margin-bottom: 18px;
+      font-size: 0.88rem;
+      margin-bottom: 20px;
     }
     .hero h1 {
-      font-size: 2.3rem;
-      font-weight: 800;
+      font-size: 2.5rem;
       line-height: 1.3;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
+      font-weight: 800;
     }
     .hero p {
-      max-width: 660px;
-      margin: 0 auto 30px;
+      font-size: 1.15rem;
       color: #cbd5e1;
-      font-size: 1.08rem;
+      max-width: 720px;
+      margin: 0 auto 34px;
     }
     .hero-btns {
       display: flex;
-      gap: 14px;
       justify-content: center;
+      gap: 16px;
       flex-wrap: wrap;
     }
-    .btn-primary {
-      background: #06c755;
+    .btn-primary-line {
+      background: var(--accent);
       color: #fff;
-      padding: 14px 28px;
+      border: none;
+      padding: 15px 30px;
       border-radius: 10px;
+      font-size: 1.05rem;
       font-weight: 700;
-      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(6, 199, 85, 0.35);
+      transition: 0.2s;
     }
+    .btn-primary-line:hover { background: var(--accent-hover); transform: translateY(-2px); }
     .btn-outline {
-      background: rgba(255,255,255,0.1);
+      background: rgba(255, 255, 255, 0.1);
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.3);
-      padding: 14px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 15px 28px;
       border-radius: 10px;
+      font-size: 1.05rem;
       font-weight: 600;
-      font-size: 1rem;
+      text-decoration: none;
+      transition: 0.2s;
     }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.2); }
 
-    /* Section */
-    section { padding: 64px 0; }
-    .sec-title {
-      text-align: center;
-      font-size: 1.75rem;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 10px;
-    }
-    .sec-sub {
-      text-align: center;
-      color: var(--muted);
-      margin-bottom: 42px;
-    }
+    /* 區塊通用 */
+    section { padding: 76px 0; }
+    .sec-title { text-align: center; margin-bottom: 48px; }
+    .sec-title h2 { font-size: 2rem; color: var(--primary); margin-bottom: 10px; }
+    .sec-title p { color: var(--text-muted); font-size: 1.05rem; }
 
-    /* Features Grid */
+    /* 三大核心優勢 */
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 24px;
     }
     .card {
-      background: var(--card);
+      background: #fff;
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 28px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+      box-shadow: 0 4px 12px rgba(15, 41, 74, 0.04);
     }
     .card-icon {
-      font-size: 1.8rem;
-      margin-bottom: 12px;
+      width: 48px;
+      height: 48px;
+      background: #eff6ff;
+      color: var(--secondary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
     }
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-      color: var(--navy);
-    }
-    .card p { color: var(--muted); font-size: 0.95rem; }
+    .card h3 { font-size: 1.25rem; margin-bottom: 10px; color: var(--primary); }
+    .card p { color: var(--text-muted); font-size: 0.96rem; }
 
-    /* Chat Demo Box */
-    .demo-wrap {
-      max-width: 560px;
+    /* 互動翻譯模擬器區塊 */
+    .demo-section { background: var(--bg-light); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .demo-box {
+      max-width: 820px;
       margin: 0 auto;
-      background: #8cabd9;
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
-    }
-    .msg-user {
-      background: #8de055;
-      color: #0f172a;
-      padding: 10px 14px;
-      border-radius: 14px;
-      max-width: 80%;
-      margin-left: auto;
-      margin-bottom: 14px;
-      font-size: 0.95rem;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
-    }
-    .msg-bot {
-      background: #ffffff;
-      color: #0f172a;
-      padding: 14px;
-      border-radius: 14px;
-      max-width: 90%;
-      font-size: 0.92rem;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.12);
-    }
-    .bot-header {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--blue);
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 6px;
-      margin-bottom: 8px;
-    }
-
-    /* Pricing */
-    .price-card {
-      background: var(--card);
-      border: 2px solid var(--border);
+      background: #fff;
       border-radius: 16px;
-      padding: 32px 26px;
-      text-align: center;
-      position: relative;
+      border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(15, 41, 74, 0.08);
+      overflow: hidden;
     }
-    .price-card.featured {
-      border-color: var(--blue);
-      box-shadow: 0 10px 30px rgba(30, 64, 175, 0.1);
-    }
-    .badge-pop {
-      position: absolute;
-      top: -13px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: var(--blue);
+    .demo-header {
+      background: var(--primary);
       color: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 3px 14px;
-      border-radius: 99px;
-    }
-    .price-num {
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--navy);
-      margin: 14px 0 4px;
-    }
-    .price-tax {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 18px;
-    }
-    .price-list {
-      list-style: none;
-      text-align: left;
-      margin-bottom: 24px;
-      font-size: 0.94rem;
-    }
-    .price-list li {
-      padding: 6px 0;
-      border-bottom: 1px dashed var(--border);
-    }
-
-    /* Footer */
-    footer {
-      background: var(--navy);
-      color: #94a3b8;
-      padding: 44px 0 36px;
-      font-size: 0.9rem;
-    }
-    .footer-grid {
+      padding: 16px 24px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
-      gap: 24px;
-      padding-bottom: 24px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
+      gap: 10px;
     }
-    .footer-company h4 {
+    .demo-tabs {
+      display: flex;
+      gap: 8px;
+      padding: 16px 24px;
+      background: #f1f5f9;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 8px 16px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      transition: 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--secondary);
       color: #fff;
-      font-size: 1.05rem;
-      margin-bottom: 8px;
+      border-color: var(--secondary);
     }
-    .copy {
-      text-align: center;
-      margin-top: 20px;
-      font-size: 0.82rem;
+    .chat-area {
+      padding: 24px;
+      background: #8cabd9; /* 仿 LINE 群組背景色 */
+      min-height: 290px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .msg-row { display: flex; flex-direction: column; max-width: 85%; }
+    .msg-row.right { align-self: flex-end; align-items: flex-end; }
+    .msg-row.left { align-self: flex-start; align-items: flex-start; }
+    .msg-sender { font-size: 0.8rem; color: #1e293b; margin-bottom: 4px; font-weight: 600; }
+    .bubble-user {
+      background: #8de055;
+      color: #0f172a;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.98rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .bubble-bot {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      border-left: 4px solid var(--secondary);
+    }
+    .lang-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-right: 6px;
+      background: #e2e8f0;
+      color: #334155;
+    }
+    .demo-input-bar {
+      display: flex;
+      padding: 14px 20px;
+      gap: 10px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+    }
+    .demo-input-bar input {
+      flex: 1;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .demo-input-bar button {
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 方案定價 */
+    .pricing-card {
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .pricing-card.featured {
+      border: 2px solid var(--secondary);
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.12);
+      position: relative;
+    }
+    .popular-tag {
+      position: absolute;
+      top: -13px;
+      right: 24px;
+      background: var(--secondary);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 99px;
+    }
+    .price { font-size: 2.1rem; font-weight: 800; color: var(--primary); margin: 14px 0; }
+    .price span { font-size: 0.95rem; font-weight: 500; color: var(--text-muted); }
+    .feature-list { list-style: none; margin: 18px 0 28px; }
+    .feature-list li { padding: 7px 0; border-bottom: 1px dashed #e2e8f0; font-size: 0.95rem; }
+
+    /* 線上預約試用表單 */
+    .form-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: 0 8px 24px rgba(15, 41, 74, 0.06);
+    }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.95rem; }
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 1rem;
+    }
+    .btn-submit {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 1.08rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-submit:hover { background: var(--accent-hover); }
+
+    /* 頁尾與公司登記資訊 */
+    footer {
+      background: #0b192c;
+      color: #cbd5e1;
+      padding: 56px 0 32px;
+      font-size: 0.94rem;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-company h4 { color: #fff; font-size: 1.2rem; margin-bottom: 10px; }
+    .footer-grid p { margin-bottom: 6px; }
+    .copy { text-align: center; padding-top: 24px; color: #94a3b8; font-size: 0.88rem; }
+
+    /* 手機版右下角懸浮 LINE 按鈕 */
+    .floating-line {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--accent);
+      color: #fff;
+      padding: 13px 20px;
+      border-radius: 99px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(6, 199, 85, 0.4);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
     @media (max-width: 640px) {
-      .hero h1 { font-size: 1.75rem; }
+      .hero h1 { font-size: 1.85rem; }
+      .nav-links a:not(.btn-line-sm) { display: none; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 頂部導覽列 -->
+  <!-- 導覽列 -->
   <header>
-    <div class="container nav">
-      <div class="brand">
-        <span class="brand-badge">SB</span>
-        <span>智橋數位 SmartBridge</span>
-      </div>
-      <a href="#pricing" class="nav-cta">了解企業方案</a>
+    <div class="container nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-badge">SmartBridge</span>
+        <span>智橋數位</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">核心優勢</a>
+        <a href="#demo">互動翻譯體驗</a>
+        <a href="#pricing">服務方案</a>
+        <a href="#trial" class="btn-line-sm" onclick="openLineTrial('您好，我想了解智橋數位 AI 雙語翻譯系統與免費試用！')">一鍵加 LINE 試用</a>
+      </nav>
     </div>
   </header>
 
   <!-- 主視覺區 -->
-  <div class="hero">
+  <section class="hero">
     <div class="container">
-      <div class="hero-tag">免下載 App・直接整合企業 LINE 工作群組</div>
-      <h1>打破工廠與照護現場的語言隔閡<br />中／越／印 AI 雙語即時翻譯系統</h1>
-      <p>專為台灣製造業、人力仲介與家庭照護設計。把機器人拉進 LINE 群組，打中文秒翻越南文與印尼文，隨手拍廠區公告也能自動辨識翻譯。</p>
+      <div class="hero-tag">專為台灣製造業、廠區管理與外籍照護打造</div>
+      <h1>打破工廠與照護現場的語言隔閡<br>中／越／印 AI 雙語即時翻譯系統</h1>
+      <p>免安裝額外 App！直接將「智橋數位 AI 翻譯助手」邀請進現有 LINE 工作群組，發言瞬間自動轉譯為越南文、印尼文與繁體中文，指令傳達零誤差。</p>
       <div class="hero-btns">
-        <a href="#demo" class="btn-primary">查看群組實測效果</a>
-        <a href="#pricing" class="btn-outline">預約 7 天免費試用</a>
+        <a href="javascript:void(0)" class="btn-primary-line" onclick="openLineTrial('您好，我想預約「智橋數位 AI 雙語翻譯系統」7 天免費試用！')">
+          💬 立即加 LINE 預約 7 天免費試用
+        </a>
+        <a href="#demo" class="btn-outline">▶ 線上體驗三語即時翻譯</a>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- 核心功能 -->
-  <section>
+  <!-- 核心優勢 -->
+  <section id="features">
     <div class="container">
-      <h2 class="sec-title">為什麼台灣工廠與仲介都在用智橋數位？</h2>
-      <p class="sec-sub">零學習門檻，移工與現場幹部打開熟悉的 LINE 就能無障礙溝通</p>
+      <div class="sec-title">
+        <h2>為什麼企業與仲介選擇智橋數位？</h2>
+        <p>針對台灣工廠產線術語與移工溝通場景深度優化</p>
+      </div>
       <div class="grid-3">
         <div class="card">
           <div class="card-icon">⚡</div>
-          <h3>2 秒內三語雙向秒翻</h3>
-          <p>幹部打繁體中文，群組立即同步輸出自然道地的「越南文」與「印尼文」；移工回覆母語，系統自動翻回繁體中文。</p>
+          <h3>LINE 群組免學習、零門檻</h3>
+          <p>無需強迫外籍同仁下載新軟體。只要將翻譯機器人拉進現有 LINE 群組，輸入開通碼即可開始自動雙向翻譯。</p>
         </div>
         <div class="card">
-          <div class="card-icon">📸</div>
-          <h3>廠區公告拍照即翻譯</h3>
-          <p>遇到機台操作規範、安全須知或排班表，直接手機拍照上傳群組，AI 自動辨識圖片文字並翻成雙語公告。</p>
+          <div class="card-icon">🏭</div>
+          <h3>精準識別工廠與照護術語</h3>
+          <p>內建工業安全、加班排班、品管檢驗與居家照護專業詞庫，避免傳統機翻造成的語意誤會與工安風險。</p>
         </div>
         <div class="card">
-          <div class="card-icon">🏢</div>
-          <h3>企業專屬品牌識別卡片</h3>
-          <p>支援客製化企業 Logo 與公司名稱顯示，每一次群組翻譯回覆都展現專業企業形象，且採即時串流不留存機密對話。</p>
+          <div class="card-icon">🔒</div>
+          <h3>企業級資安隔離與獨立授權</h3>
+          <p>採一機一碼獨立授權機制，對話紀錄不對外公開訓練，保障企業產線排程與內部管理資訊安全。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 實測對話模擬 -->
-  <section id="demo" style="background: #eef2f6;">
+  <!-- 互動翻譯模擬器 -->
+  <section id="demo" class="demo-section">
     <div class="container">
-      <h2 class="sec-title">LINE 群組真實翻譯畫面預覽</h2>
-      <p class="sec-sub">一句中文指令，同時讓越籍與印籍同仁精準看懂交辦事項</p>
-      <div class="demo-wrap">
-        <div class="msg-user">
-          明天早上八點半全體在 A 棟集合檢查安全帽，請準時到場。
+      <div class="sec-title">
+        <h2>網頁版即時三語翻譯體驗</h2>
+        <p>點擊下方工廠常見情境按鈕，實際查看 LINE 群組內的即時翻譯效果</p>
+      </div>
+      <div class="demo-box">
+        <div class="demo-header">
+          <strong>📱 模擬現場：A棟產線管理群組 (18)</strong>
+          <span style="font-size:0.85rem; opacity:0.9;">● 智橋數位 AI 翻譯助手 運作中</span>
         </div>
-        <div class="msg-bot">
-          <div class="bot-header">🏢 智橋數位 SmartBridge｜AI 雙語助理</div>
-          <div>
-            🇻🇳 Ngày mai lúc 8:30 sáng, tất cả mọi người tập trung tại khu A để kiểm tra mũ bảo hộ, vui lòng có mặt đúng giờ.<br /><br />
-            🇮🇩 Besok pagi pukul 08.30, seluruh karyawan berkumpul di Gedung A untuk pemeriksaan helm keselamatan, harap hadir tepat waktu.
-          </div>
+        <div class="demo-tabs">
+          <button class="tab-btn active" onclick="loadScenario(0, this)">情境一：產線安全與集合</button>
+          <button class="tab-btn" onclick="loadScenario(1, this)">情境二：加班與薪資確認</button>
+          <button class="tab-btn" onclick="loadScenario(2, this)">情境三：印尼文雙向回覆</button>
+        </div>
+        <div class="chat-area" id="chatArea">
+          <!-- 由 JavaScript 動態渲染對話氣泡 -->
+        </div>
+        <div class="demo-input-bar">
+          <input type="text" id="customInput" placeholder="想看真實系統翻譯您的句子？輸入後按傳送加 LINE 實測..." />
+          <button onclick="sendCustomToLine()">傳送到 LINE 實測</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 企業訂閱方案 -->
+  <!-- 服務方案 -->
   <section id="pricing">
     <div class="container">
-      <h2 class="sec-title">企業雲端訂閱方案（SaaS）</h2>
-      <p class="sec-sub">不限群組人數、不限翻譯則數，全方案皆開立三聯式統一發票</p>
+      <div class="sec-title">
+        <h2>透明企業訂閱方案</h2>
+        <p>所有方案皆可開立「矩光有限公司」三聯式統一發票，支援 7 天免費試用</p>
+      </div>
       <div class="grid-3">
-        <div class="price-card">
-          <h3>輕量起步版</h3>
-          <div class="price-num">NT$ 9,600 <span style="font-size:0.9rem;font-weight:400;">/ 年</span></div>
-          <div class="price-tax">（未稅，開立三聯式發票）</div>
-          <ul class="price-list">
-            <li>✅ 授權 LINE 群組上限：<strong>3 個群組</strong></li>
-            <li>✅ 中／越／印三語即時文字翻譯</li>
-            <li>✅ 廠區公告拍照自動辨識翻譯</li>
-            <li>✅ 7 天免費現場試用體驗</li>
-          </ul>
+        <div class="pricing-card">
+          <div>
+            <h3>單一群組標準版</h3>
+            <div class="price">NT$ 1,200 <span>/ 月（年繳優惠）</span></div>
+            <ul class="feature-list">
+              <li>✔ 授權 1 組 LINE 工作群組使用</li>
+              <li>✔ 支援繁中 ⇄ 越南文／印尼文自動互譯</li>
+              <li>✔ 工業與照護常用詞庫優化</li>
+              <li>✔ 專屬客服 LINE 技術支援</li>
+            </ul>
+          </div>
+          <a href="javascript:void(0)" class="btn-primary-line" style="justify-content:center;" onclick="openLineTrial('您好，我想申請「單一群組標準版」7 天免費試用！')">申請免費試用</a>
         </div>
 
-        <div class="price-card featured">
-          <div class="badge-pop">最多工廠推薦</div>
-          <h3>標準工廠版</h3>
-          <div class="price-num">NT$ 18,000 <span style="font-size:0.9rem;font-weight:400;">/ 年</span></div>
-          <div class="price-tax">（未稅，平均單群組僅 $150/月）</div>
-          <ul class="price-list">
-            <li>✅ 授權 LINE 群組上限：<strong>10 個群組</strong></li>
-            <li>✅ <strong>免費贈送企業專屬 Logo 品牌卡片</strong></li>
-            <li>✅ 中／越／印三語文字＋圖片翻譯</li>
-            <li>✅ 專人協助開通與 7 天免費試用</li>
-          </ul>
+        <div class="pricing-card featured">
+          <div class="popular-tag">最多製造業選用</div>
+          <div>
+            <h3>多產線企業旗艦版</h3>
+            <div class="price">NT$ 3,200 <span>/ 月（3 組群組）</span></div>
+            <ul class="feature-list">
+              <li>✔ 同時授權 3 組 LINE 群組（含一對一私訊）</li>
+              <li>✔ 中／越／印／泰／英 多語系全開</li>
+              <li>✔ 客製化廠區專屬機台與料號詞庫</li>
+              <li>✔ 優先連線通道與專人遠端設定</li>
+            </ul>
+          </div>
+          <a href="javascript:void(0)" class="btn-primary-line" style="justify-content:center;" onclick="openLineTrial('您好，我想了解「多產線企業旗艦版」並預約免費試用！')">立即預約企業試用</a>
         </div>
 
-        <div class="price-card">
-          <h3>仲介／集團旗艦版</h3>
-          <div class="price-num">NT$ 36,000 <span style="font-size:0.9rem;font-weight:400;">/ 年</span></div>
-          <div class="price-tax">（未稅，適合多廠區與外勞仲介）</div>
-          <ul class="price-list">
-            <li>✅ 授權 LINE 群組上限：<strong>30 個群組</strong></li>
-            <li>✅ <strong>免費贈送企業專屬 Logo 品牌卡片</strong></li>
-            <li>✅ 優先技術支援與專屬客服窗口</li>
-            <li>✅ 支援多廠區獨立綁定管理</li>
-          </ul>
+        <div class="pricing-card">
+          <div>
+            <h3>人力仲介／集團專案</h3>
+            <div class="price">專案報價 <span>/ 5 組以上</span></div>
+            <ul class="feature-list">
+              <li>✔ 依服務廠區與移工人數彈性配置</li>
+              <li>✔ 支援仲介雙語老師多群組統一管理</li>
+              <li>✔ 提供完整教育訓練圖卡與操作手冊</li>
+              <li>✔ 可配合年度合約與月結請款流程</li>
+            </ul>
+          </div>
+          <a href="javascript:void(0)" class="btn-primary-line" style="justify-content:center; background:#1e293b;" onclick="openLineTrial('您好，我們是人力仲介／企業集團，想索取多群組專案報價單。')">索取專案報價單</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 線上預約表單 -->
+  <section id="trial" style="background: var(--bg-light); border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="sec-title">
+        <h2>一分鐘線上預約 7 天免費試用</h2>
+        <p>填寫基本資訊後點擊送出，系統將自動為您開啟 LINE 對話框並帶入開通申請單</p>
+      </div>
+      <div class="form-wrap">
+        <div class="form-group">
+          <label>公司／機構名稱 *</label>
+          <input type="text" id="companyName" placeholder="例如：大台中精密工業股份有限公司" />
+        </div>
+        <div class="form-group">
+          <label>聯絡人姓名與職稱 *</label>
+          <input type="text" id="contactPerson" placeholder="例如：陳經理 / 人資專員" />
+        </div>
+        <div class="form-group">
+          <label>主要翻譯語言需求 *</label>
+          <select id="langNeed">
+            <option value="中文 ⇄ 越南文">中文 ⇄ 越南文（製造業／廠工最常用）</option>
+            <option value="中文 ⇄ 印尼文">中文 ⇄ 印尼文（看護／機構／工廠常用）</option>
+            <option value="中／越／印 三語同時翻譯">中／越／印 三語同時翻譯</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>預計導入群組數量</label>
+          <select id="groupCount">
+            <option value="1 組群組（先試用評估）">1 組群組（先試用評估）</option>
+            <option value="2～3 組群組">2～3 組群組</option>
+            <option value="5 組以上（企業／仲介專案）">5 組以上（企業／仲介專案）</option>
+          </select>
+        </div>
+        <button class="btn-submit" onclick="submitTrialForm()">💬 送出申請並開啟 LINE 領取試用開通碼</button>
       </div>
     </div>
   </section>
@@ -396,18 +578,116 @@
         <div class="footer-company">
           <h4>智橋數位 SmartBridge</h4>
           <p>企業級 AI 雙語即時翻譯雲端服務解決方案</p>
+          <p style="margin-top:10px; font-size:0.88rem; color:#94a3b8;">服務時間：週一至週五 09:00 - 18:00</p>
         </div>
         <div>
-          <p><strong>營運公司：</strong>【矩光有限公司】</p>
+          <p><strong>營運公司：</strong>矩光有限公司</p>
           <p><strong>統一編號：</strong>90407233</p>
-          <p><strong>服務地區：</strong>台中市及全台製造業、人力仲介服務</p>
+          <p><strong>登記地址：</strong>臺中市西區民龍里日盛街22號2樓</p>
+          <p><strong>官方 LINE ID：</strong>@479danrv</p>
         </div>
       </div>
       <div class="copy">
-        © 2026 智橋數位 SmartBridge（統一編號：90407233）版權所有
+        © 2026 智橋數位 SmartBridge｜矩光有限公司（統一編號：90407233）版權所有
       </div>
     </div>
   </footer>
 
+  <!-- 右下角懸浮按鈕 -->
+  <a href="javascript:void(0)" class="floating-line" onclick="openLineTrial('您好，我想諮詢智橋數位 AI 翻譯系統試用！')">
+    💬 加 LINE 免費試用
+  </a>
+
+  <script>
+    // ★ 未來購買專屬 ID（例如 @smartbridge）後，只需修改下方這一行即可全域更新連結！
+    const LINE_ID = "@479danrv";
+
+    function openLineTrial(messageText) {
+      const encodedMsg = encodeURIComponent(messageText);
+      const lineUrl = `https://line.me/R/oaMessage/${encodeURIComponent(LINE_ID)}/?${encodedMsg}`;
+      window.open(lineUrl, "_blank");
+    }
+
+    // 互動模擬器情境資料
+    const scenarios = [
+      {
+        sender: "王廠長（台灣主管）",
+        side: "right",
+        original: "各位同仁注意，下午兩點全體到一樓倉庫集合進行消防演練，請務必配戴安全帽。",
+        translations: [
+          { lang: "🇻🇳 越南文", text: "Toàn thể nhân viên chú ý, 2 giờ chiều nay mọi người tập trung tại kho tầng 1 để diễn tập phòng cháy chữa cháy, vui lòng đội mũ bảo hộ đầy đủ." },
+          { lang: "🇮🇩 印尼文", text: "Perhatian untuk seluruh karyawan, pukul 2 siang ini harap berkumpul di gudang lantai 1 untuk latihan pemadam kebakaran, wajib memakai helm keselamatan." }
+        ]
+      },
+      {
+        sender: "林小姐（人資管理部）",
+        side: "right",
+        original: "本週六配合出貨需要加班 4 小時，有意願參加的人請在今天下午五點前回覆 +1。",
+        translations: [
+          { lang: "🇻🇳 越南文", text: "Thứ Bảy tuần này phối hợp xuất hàng cần tăng ca 4 tiếng, ai có nguyện vọng tham gia vui lòng phản hồi +1 trước 5 giờ chiều nay." },
+          { lang: "🇮🇩 印尼文", text: "Sabtu minggu ini untuk pengiriman barang diperlukan lembur 4 jam, bagi yang bersedia ikut silakan balas +1 sebelum jam 5 sore ini." }
+        ]
+      },
+      {
+        sender: "Siti（印尼籍產線組員）",
+        side: "left",
+        original: "Pak, mesin nomor 3 suhunya terlalu tinggi, saya sudah matikan sementara untuk dicek.",
+        translations: [
+          { lang: "🇹🇼 繁體中文", text: "組長，3 號機台的溫度過高，我已經先暫時關機等待檢查。" },
+          { lang: "🇻🇳 越南文", text: "Tổ trưởng ơi, máy số 3 nhiệt độ quá cao, tôi đã tạm tắt máy để chờ kiểm tra rồi ạ." }
+        ]
+      }
+    ];
+
+    function loadScenario(index, btnElement) {
+      if (btnElement) {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btnElement.classList.add("active");
+      }
+      const item = scenarios[index];
+      const chatArea = document.getElementById("chatArea");
+      let transHtml = item.translations.map(t =>
+        `<div style="margin-bottom:8px;"><span class="lang-tag">${t.lang}</span>${t.text}</div>`
+      ).join("");
+
+      chatArea.innerHTML = `
+        <div class="msg-row ${item.side}">
+          <div class="msg-sender">${item.sender}</div>
+          <div class="bubble-user">${item.original}</div>
+        </div>
+        <div class="msg-row left">
+          <div class="msg-sender">🤖 智橋數位 AI 翻譯助手（0.8 秒自動轉譯）</div>
+          <div class="bubble-bot">${transHtml}</div>
+        </div>
+      `;
+    }
+
+    function sendCustomToLine() {
+      const val = document.getElementById("customInput").value.trim();
+      if (!val) {
+        openLineTrial("您好，我想在 LINE 上實際測試智橋數位 AI 雙語翻譯功能！");
+        return;
+      }
+      openLineTrial(`您好，我想用智橋數位 AI 系統測試翻譯這句話：「${val}」`);
+    }
+
+    function submitTrialForm() {
+      const company = document.getElementById("companyName").value.trim();
+      const person = document.getElementById("contactPerson").value.trim();
+      const lang = document.getElementById("langNeed").value;
+      const groups = document.getElementById("groupCount").value;
+
+      if (!company || !person) {
+        alert("請先填寫「公司／機構名稱」與「聯絡人姓名」，方便為您保留試用名額！");
+        return;
+      }
+
+      const msg = `【智橋數位 7 天免費試用申請】\n公司名稱：${company}\n聯絡窗口：${person}\n語言需求：${lang}\n預計群組：${groups}\n請協助提供試用開通碼，謝謝！`;
+      openLineTrial(msg);
+    }
+
+    // 預設載入第一個情境
+    loadScenario(0);
+  </script>
 </body>
 </html>
